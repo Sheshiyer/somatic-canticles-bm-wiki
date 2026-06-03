@@ -8,7 +8,7 @@
 - [x] Add reusable Astro QA scripts for public HTML, route inventory, browser layout, and R2 artifact checks.
 - [x] Wire the new scripts into `verify:all`.
 - [x] Fix responsive portal and artifact-browser issues surfaced by the browser verifier.
-- [ ] Commit and push the update to `Sheshiyer/somatic-canticles-bm-wiki`.
+- [x] Commit and push the update to `Sheshiyer/somatic-canticles-bm-wiki`.
 
 ## Review
 
