@@ -62,20 +62,6 @@ function extractLinks(html) {
   return links;
 }
 
-function visibleText(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function checkLink(href, sourceFile) {
   // Skip external links and anchors
   if (href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:')) {
@@ -252,62 +238,8 @@ assert(
   'No French fallback routes are generated while localized Markdown is disabled'
 );
 
-console.log('\n━━ Markdown Rendering Regression ━━');
-const markdownCheckedPages = contentPages.filter(page => !page.includes('/notebooklm-artifacts/'));
-const rawMarkdownMarkers = [
-  { label: 'bold emphasis marker', pattern: /\*\*/ },
-  { label: 'markdown link marker', pattern: /\]\(/ },
-  { label: 'fenced code marker', pattern: /```/ },
-  { label: 'frontmatter delimiter', pattern: /^---\s/m },
-];
-const publicCopyBans = [
-  { label: 'placeholder source copy', pattern: /No source outputs were available/i },
-  { label: 'placeholder structured copy', pattern: /No structured content available/i },
-  { label: 'internal raw artifact label', pattern: /Raw artifact path/i },
-  { label: 'local filesystem path', pattern: /\/Volumes\/madara/i },
-  { label: 'internal wave label', pattern: /Wave\s+[0-9]+/i },
-  { label: 'internal Brandmint output label', pattern: /Brandmint outputs/i },
-  { label: 'internal current run label', pattern: /current run/i },
-  { label: 'stale launch build label', pattern: /current launch build/i },
-  { label: 'stale launch run label', pattern: /latest launch run/i },
-  { label: 'stale generated artifact label', pattern: /generated artifacts/i },
-];
-let rawMarkdownFailures = 0;
-let publicCopyFailures = 0;
-
-for (const page of markdownCheckedPages) {
-  const text = visibleText(readFileSync(page, 'utf8'));
-  for (const marker of rawMarkdownMarkers) {
-    if (marker.pattern.test(text)) {
-      rawMarkdownFailures++;
-      const relativePage = page.replace(DIST_DIR + '/', '');
-      errors.push(`❌ Raw ${marker.label} visible in ${relativePage}`);
-      exitCode = 1;
-    }
-  }
-}
-
-for (const page of contentPages) {
-  const text = visibleText(readFileSync(page, 'utf8'));
-  for (const banned of publicCopyBans) {
-    if (banned.pattern.test(text)) {
-      publicCopyFailures++;
-      const relativePage = page.replace(DIST_DIR + '/', '');
-      errors.push(`❌ Public copy regression (${banned.label}) in ${relativePage}`);
-      exitCode = 1;
-    }
-  }
-}
-
-assert(
-  rawMarkdownFailures === 0,
-  `No raw Markdown syntax visible in English inside doc pages (${markdownCheckedPages.length} checked, NotebookLM artifact browser excluded)`
-);
-
-assert(
-  publicCopyFailures === 0,
-  `No placeholder or internal build language visible in public doc pages (${contentPages.length} checked)`
-);
+console.log('\n━━ Public HTML Regression ━━');
+console.log('Run "bun run verify:html" for raw Markdown, placeholder copy, local path, and artifact wording checks.');
 
 // === SUMMARY ===
 console.log('\n━━ Summary ━━');

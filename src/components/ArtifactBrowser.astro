@@ -345,7 +345,7 @@ const compactArtifacts = artifacts.slice(0, 12);
 
   .artifact-feature dl {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
     gap: 1px;
     margin: 1rem 0;
     background: var(--surface-border);
@@ -368,6 +368,7 @@ const compactArtifacts = artifacts.slice(0, 12);
     margin: 0.35rem 0 0;
     color: var(--text-strong);
     font-family: var(--font-mono);
+    overflow-wrap: anywhere;
   }
 
   .artifact-feature__action,
@@ -458,15 +459,32 @@ const compactArtifacts = artifacts.slice(0, 12);
     border: 1px solid var(--surface-border);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 1180px) {
     .artifact-browser {
       grid-template-columns: 1fr;
+    }
+
+    .artifact-browser__atlas {
+      min-width: 0;
+      overflow: hidden;
     }
 
     .artifact-browser__grid {
       grid-template-columns: 1fr;
     }
 
+    .artifact-browser__filters {
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+
+    .artifact-ledger {
+      display: block;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 820px) {
     .artifact-feature {
       grid-template-columns: 1fr;
     }

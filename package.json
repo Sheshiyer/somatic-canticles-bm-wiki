@@ -21,11 +21,19 @@
     "build": "astro build",
     "preview": "astro preview",
     "verify:data": "node scripts/verify-site-data.mjs",
-    "verify:routes": "node scripts/smoke-routes.mjs"
+    "verify:routes": "node scripts/smoke-routes.mjs",
+    "verify:html": "node scripts/verify-public-html.mjs",
+    "verify:routes:inventory": "node scripts/verify-routes-inventory.mjs",
+    "verify:browser": "node scripts/verify-browser-layout.mjs",
+    "verify:r2": "node scripts/verify-r2-artifacts.mjs",
+    "verify:all": "bun run verify:data && bun run build && bun run verify:routes && bun run verify:html && bun run verify:routes:inventory && bun run verify:browser && bun run verify:r2"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
     "astro": "^5.0.0",
     "gsap": "^3.15.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0"
   }
 }

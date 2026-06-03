@@ -31,8 +31,8 @@ The *Somatic Canticles* voice should feel precise, luminous, and grounded. It ca
 | --- | --- |
 | “three-volume illuminated epic” | “content package” |
 | “reader press kit” | “internal build label” |
-| “research artifacts” | “raw outputs” |
-| “map of consciousness” | “generated framework” |
+| “research artifacts” | “machine output” |
+| “map of consciousness” | “abstract framework” |
 | “Solar Bronze slipcase” | “asset container” |
 
 ## Sample Copy
