@@ -2,6 +2,7 @@
 import Navigation from '../components/Navigation.astro';
 import PageTransitionController from '../components/PageTransitionController.astro';
 import PixelMediaLayer from '../components/PixelMediaLayer.astro';
+import NarrativeScroll from '../components/NarrativeScroll.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import LanguageToggle from '../components/LanguageToggle.astro';
 import siteData from '../data/site-data.json';
@@ -53,6 +54,7 @@ const pathname = Astro.url.pathname;
   </head>
   <body class="immersive-body" style={brandVars}>
     <PageTransitionController />
+    <NarrativeScroll />
     <PixelMediaLayer />
 
     <div class="immersive-shell">

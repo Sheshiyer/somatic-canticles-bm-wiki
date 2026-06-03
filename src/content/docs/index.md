@@ -1,7 +1,7 @@
 ---
 title: Launch Dossier Index
-description: High-level index of the latest launch documentation, key outputs, and
-  research deliverables.
+description: High-level index of the reader press kit, key pages, and research
+  companion artifacts.
 category: general
 tags:
 - overview
@@ -24,7 +24,7 @@ This dossier index summarizes the public reader and press-kit portal.
 - **Brand:** Somatic Canticles
 - **Tagline:** Three books. Thirteen systems. One map of consciousness.
 - **Portal focus:** reader orientation, press-kit assets, campaign copy, and research summaries
-- **Asset library:** curated generated visuals in `public/images`, `public/press-kit`, and `public/brand-assets`
+- **Asset library:** curated campaign visuals in `public/images`, `public/press-kit`, and `public/brand-assets`
 - **NotebookLM artifacts:** Cloudflare R2 bucket `somatic-canticles-bm-wiki` at `https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/`
 - **Structured outputs available:** 7
 - **NotebookLM artifacts surfaced:** 23

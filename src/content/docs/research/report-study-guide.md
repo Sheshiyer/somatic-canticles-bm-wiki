@@ -18,7 +18,7 @@ icon: 📚
 
 This study guide provides a comprehensive overview of the **Somatic Canticles** trilogy, a metaphysical literary fiction epic that explores the inter…
 
-- **Raw artifact path:** `https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-study-guide.md`
+- **Source artifact:** [report-study-guide.md](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-study-guide.md)
 
 ## Imported Report
 

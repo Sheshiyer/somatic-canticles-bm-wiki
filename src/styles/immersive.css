@@ -777,3 +777,232 @@ body.immersive-body::before {
     border-top: 1px solid var(--surface-border);
   }
 }
+
+/* Narrative readability pass: keep home cinematic, make every doc page editorial. */
+.immersive-content {
+  overflow: clip;
+}
+
+.immersive-home {
+  gap: clamp(3rem, 7vw, 7rem);
+}
+
+.immersive-home .immersive-hero {
+  min-height: min(760px, calc(100dvh - 7.5rem));
+  overflow: hidden;
+}
+
+.immersive-home .immersive-hero h1 {
+  font-size: clamp(3.25rem, 6.2vw, 6.8rem);
+  max-width: 12ch;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.immersive-home .immersive-hero__copy {
+  position: relative;
+  z-index: 2;
+}
+
+.immersive-home .immersive-hero__visual {
+  min-height: 540px;
+}
+
+.immersive-doc-stage {
+  gap: clamp(1.6rem, 3vw, 3rem);
+}
+
+.immersive-doc-hero {
+  max-width: 980px;
+  padding: clamp(1.4rem, 3vw, 2.4rem) 0 clamp(0.5rem, 1vw, 1rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-accent) 32%, transparent);
+}
+
+.immersive-doc-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 4.4vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.immersive-doc-hero .breadcrumb {
+  margin-bottom: clamp(0.8rem, 1.5vw, 1.2rem);
+}
+
+.immersive-doc-grid {
+  grid-template-columns: minmax(0, 0.72fr) minmax(250px, 0.28fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.immersive-doc-panel {
+  padding: clamp(1.35rem, 3vw, 3rem);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--brand-accent) 16%, transparent), transparent 1px),
+    color-mix(in srgb, var(--surface-card) 94%, #02070c);
+}
+
+.portal-prose {
+  max-width: 78ch;
+  font-size: clamp(1rem, 0.96vw, 1.12rem);
+  line-height: 1.82;
+  color: var(--text-body);
+}
+
+.portal-prose > h1:first-child {
+  display: none;
+}
+
+.portal-prose h2,
+.portal-prose h3 {
+  width: fit-content;
+  max-width: 100%;
+  background-image: linear-gradient(90deg, var(--brand-accent), var(--brand-secondary), var(--brand-accent));
+  background-size: 240% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+.portal-prose h2 {
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 1rem;
+  font-size: clamp(1.55rem, 2.6vw, 2.45rem);
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+}
+
+.portal-prose h3 {
+  margin: clamp(2rem, 4vw, 3.25rem) 0 0.85rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  letter-spacing: 0.06em;
+}
+
+.portal-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.portal-prose strong {
+  color: var(--brand-secondary);
+  font-weight: 750;
+}
+
+.portal-prose em {
+  color: color-mix(in srgb, var(--brand-accent) 84%, var(--brand-secondary));
+  font-style: italic;
+}
+
+.portal-prose a {
+  color: var(--brand-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.portal-prose ul,
+.portal-prose ol {
+  margin: 1.1rem 0 1.6rem;
+  padding-left: 1.3rem;
+}
+
+.portal-prose li {
+  margin: 0.55rem 0;
+  padding-left: 0.25rem;
+}
+
+.portal-prose li::marker {
+  color: var(--brand-accent);
+}
+
+.portal-prose blockquote {
+  margin: clamp(1.8rem, 4vw, 3rem) 0;
+  padding: 1.15rem 1.35rem;
+  border-left: 2px solid var(--brand-accent);
+  background: color-mix(in srgb, var(--brand-accent) 8%, transparent);
+  color: var(--brand-secondary);
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  line-height: 1.65;
+}
+
+.portal-prose code {
+  font-family: var(--font-mono);
+  color: var(--brand-secondary);
+  background: color-mix(in srgb, var(--brand-accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 24%, transparent);
+  padding: 0.12rem 0.35rem;
+}
+
+.portal-prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--brand-primary) 88%, #02070c);
+}
+
+.portal-prose pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.portal-prose img {
+  width: 100%;
+  margin: clamp(1.5rem, 4vw, 3rem) 0;
+  border: 1px solid var(--surface-border);
+  object-fit: cover;
+}
+
+.portal-prose table {
+  display: block;
+  overflow-x: auto;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+}
+
+.portal-prose th {
+  color: var(--brand-secondary);
+  background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+}
+
+.portal-prose hr {
+  border: 0;
+  height: 1px;
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  background: linear-gradient(90deg, transparent, var(--surface-border), transparent);
+}
+
+[data-narrative],
+.portal-prose > * {
+  will-change: transform, opacity;
+}
+
+.motion-reduced [data-narrative],
+.motion-reduced .portal-prose > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 1180px) {
+  .immersive-doc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .immersive-home .immersive-hero__visual {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 820px) {
+  .immersive-home .immersive-hero h1 {
+    font-size: clamp(2.7rem, 15vw, 4.6rem);
+    letter-spacing: 0.08em;
+  }
+
+  .immersive-doc-hero h1 {
+    font-size: clamp(2rem, 12vw, 3.4rem);
+    letter-spacing: 0.02em;
+  }
+
+  .immersive-doc-panel {
+    padding: 1.15rem;
+  }
+}

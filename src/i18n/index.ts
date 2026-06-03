@@ -37,7 +37,7 @@ export const translations = {
       onThisPage: 'On this page',
       minRead: 'min read',
       launchReadyPortal: 'Launch-ready portal',
-      freshBuild: 'Fresh build',
+      freshBuild: 'Fresh portal',
       openDocsIndex: 'Open docs index',
       openResearchHub: 'Open research hub',
       openSection: 'Open section →',
@@ -63,10 +63,10 @@ export const translations = {
       marketing: 'Campaign',
     },
     featureCardLabels: {
-      '/docs/product/overview': { title: 'Product Overview', eyebrow: 'Product', description: 'Hero product definition, positioning, and messaging stack for the current launch build.' },
-      '/docs/brand/visual-guidelines': { title: 'Visual Guidelines', eyebrow: 'Brand System', description: 'Palette, typography, art direction, and brand-system guardrails for the current run.' },
+      '/docs/product/overview': { title: 'Product Overview', eyebrow: 'Product', description: 'Hero product definition, positioning, and messaging stack for the public reader press kit.' },
+      '/docs/brand/visual-guidelines': { title: 'Visual Guidelines', eyebrow: 'Brand System', description: 'Palette, typography, art direction, and brand-system guardrails for the public reader press kit.' },
       '/docs/marketing/campaign-copy': { title: 'Campaign Copy', eyebrow: 'Campaign', description: 'Campaign narratives, key copy assets, and launch-ready messaging organized for review.' },
-      '/docs/research/notebooklm-artifacts': { title: 'NotebookLM Artifacts', eyebrow: 'Research', description: 'Surfaced reports, infographics, decks, audio, and research tables produced during Wave 7.' },
+      '/docs/research/notebooklm-artifacts': { title: 'NotebookLM Artifacts', eyebrow: 'Research', description: 'Surfaced reports, infographics, decks, audio, and research tables for reader and press review.' },
     },
     docTitles: {
       'index': 'Launch Dossier Index',
@@ -124,9 +124,9 @@ export const translations = {
     },
     featureCardLabels: {
       '/docs/product/overview': { title: 'Vue d’ensemble produit', eyebrow: 'Produit', description: 'Définition du produit hero, positionnement et socle de messaging pour le lancement actif.' },
-      '/docs/brand/visual-guidelines': { title: 'Lignes directrices visuelles', eyebrow: 'Système de marque', description: 'Palette, typographie, direction artistique et garde-fous de la marque pour le run actuel.' },
+      '/docs/brand/visual-guidelines': { title: 'Lignes directrices visuelles', eyebrow: 'Système de marque', description: 'Palette, typographie, direction artistique et garde-fous pour le dossier lecteur public.' },
       '/docs/marketing/campaign-copy': { title: 'Copy de campagne', eyebrow: 'Campagne', description: 'Narratifs de campagne, assets copy clés et messaging prêt pour le lancement.' },
-      '/docs/research/notebooklm-artifacts': { title: 'Artefacts NotebookLM', eyebrow: 'Recherche', description: 'Rapports, infographies, decks, audio et tables de recherche issus de Wave 7.' },
+      '/docs/research/notebooklm-artifacts': { title: 'Artefacts NotebookLM', eyebrow: 'Recherche', description: 'Rapports, infographies, decks, audio et tables de recherche pour lecteurs et presse.' },
     },
     docTitles: {
       'index': 'Index du dossier de lancement',

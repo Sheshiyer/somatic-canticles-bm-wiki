@@ -19,7 +19,7 @@ icon: 📚
 
 In the current landscape of speculative fiction, the most profound frontier is no longer the outer reaches of the cosmos, but the inner architecture…
 
-- **Raw artifact path:** `https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-blog.md`
+- **Source artifact:** [report-blog.md](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-blog.md)
 
 ## Imported Report
 

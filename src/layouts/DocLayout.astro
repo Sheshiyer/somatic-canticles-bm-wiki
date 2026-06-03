@@ -22,8 +22,8 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 210));
 ---
 
 <BaseLayout title={title} description={description} locale={locale}>
-  <section class="immersive-doc-stage">
-    <div class="immersive-doc-hero reveal-in">
+  <section class="immersive-doc-stage" data-narrative-page="doc">
+    <div class="immersive-doc-hero reveal-in" data-narrative>
       <Breadcrumb title={title} category={category} locale={locale} />
       <div class="doc-header__meta">
         {category && <span class="pill pill--soft">{category}</span>}
@@ -34,13 +34,13 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 210));
     </div>
 
     <div class="immersive-doc-grid">
-      <article class="immersive-doc-panel glass-panel reveal-in">
+      <article class="immersive-doc-panel glass-panel reveal-in" data-narrative>
         <div class="prose portal-prose">
           <slot />
         </div>
       </article>
 
-      <div class="immersive-doc-rail reveal-in">
+      <div class="immersive-doc-rail reveal-in" data-narrative>
         <ArtifactDetail title={title} description={description} category={category} readingTime={readingTime} headings={headings} />
         {headings.length > 0 && <TableOfContents headings={headings} locale={locale} />}
       </div>

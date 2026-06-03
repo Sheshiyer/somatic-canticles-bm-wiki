@@ -1,7 +1,7 @@
 ---
 title: Visual Assets Library
-description: Curated library of generated visuals and surfaced NotebookLM infographics
-  for the latest launch run.
+description: Curated library of campaign visuals and surfaced NotebookLM infographics
+  for the public reader press kit.
 category: brand
 tags:
 - brand
@@ -15,7 +15,7 @@ icon: 🖼️
 
 # Visual Assets Library
 
-Curated visual library for the latest launch run.
+Curated visual library for the public reader press kit.
 
 ## Brandmint Generated Visuals
 

@@ -18,7 +18,7 @@ icon: 📚
 
 **High-Level Brand Overview** *Somatic Canticles* is not merely a publication; it is a "Consciousness Epic"—a revolutionary synthesis of speculative…
 
-- **Raw artifact path:** `https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-briefing.md`
+- **Source artifact:** [report-briefing.md](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-briefing.md)
 
 ## Imported Report
 

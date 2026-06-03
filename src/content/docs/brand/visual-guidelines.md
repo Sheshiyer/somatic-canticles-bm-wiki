@@ -34,5 +34,34 @@ icon: 🎨
 
 ## Visual Identity Summary
 
-_No structured content available._
-_No source outputs were available for this page._
+## Art Direction
+
+The visual system is **Bioluminescent Architecture**: living systems rendered with the discipline of designed space. The world should feel grown and engineered at the same time.
+
+Use these tensions consistently:
+
+- Organic light against architectural shadow.
+- Bronze ritual detail against precise technical geometry.
+- Botanical softness against glass, basalt, copper, and titanium.
+- Ancient symbolic framing against speculative systems design.
+
+## Layout Rules
+
+| Surface | Direction |
+| --- | --- |
+| Portal pages | Dark, spacious, editorial, reader-first |
+| Product imagery | Let the physical object lead before explanatory copy |
+| Research pages | Treat reports as published companion material, not file listings |
+| Navigation | Keep labels calm, direct, and typographic |
+
+## Image Use
+
+Images should work as evidence of a coherent world. Avoid placing text directly over busy artwork. When an image supports an article, use it as a full-width plate or a framed aside with enough breathing room.
+
+## Motion Rules
+
+Motion should reveal hierarchy and pacing. Use scroll-triggered fades, pinned panels, and slow parallax to create a guided reading experience. Avoid decorative motion that competes with long-form prose.
+
+## Public Visual Summary
+
+The brand should feel like an archive from a future monastery: technical, botanical, luminous, and meticulously made.

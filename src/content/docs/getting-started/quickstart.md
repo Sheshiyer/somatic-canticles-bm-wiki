@@ -1,7 +1,7 @@
 ---
 title: Quickstart
-description: Fast navigation guide for the latest docs, visuals, NotebookLM artifacts,
-  and published outputs.
+description: Fast navigation guide for the press kit, visuals, NotebookLM artifacts,
+  and published reader pages.
 category: general
 tags:
 - quickstart

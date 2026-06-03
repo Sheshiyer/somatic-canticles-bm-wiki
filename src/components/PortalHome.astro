@@ -79,9 +79,9 @@ const orderedCategories = Object.entries(categories).sort(([a], [b]) => {
 ---
 
 <BaseLayout title={`${siteData.brandName} Immersive Wiki`} description={siteData.heroSubtitle || siteData.tagline} locale={locale}>
-  <section class="immersive-home">
-    <section class="immersive-hero reveal-in">
-      <div class="immersive-hero__copy">
+  <section class="immersive-home" data-narrative-page="portal">
+    <section class="immersive-hero reveal-in" data-narrative-pin>
+      <div class="immersive-hero__copy" data-narrative>
         <p class="eyebrow">{siteData.themeName.toUpperCase()} · {siteData.launchChannel}</p>
         <h1>{siteData.heroTitle}</h1>
         <p class="hero-subtitle">{siteData.heroSubtitle}</p>
@@ -97,8 +97,8 @@ const orderedCategories = Object.entries(categories).sort(([a], [b]) => {
         )}
       </div>
 
-      <div class="immersive-hero__visual glass-panel">
-        <div class="immersive-hero__image">
+      <div class="immersive-hero__visual glass-panel" data-narrative-pin-target data-narrative>
+        <div class="immersive-hero__image" data-parallax-media>
           {siteData.heroImage ? <img src={siteData.heroImage} alt={siteData.heroImageAlt || siteData.brandName} /> : <span>{siteData.brandName}</span>}
         </div>
         <div class="immersive-hero__facts">
@@ -113,7 +113,7 @@ const orderedCategories = Object.entries(categories).sort(([a], [b]) => {
     </section>
 
     {metrics.length > 0 && (
-      <section class="immersive-metrics reveal-in">
+      <section class="immersive-metrics reveal-in" data-narrative>
         {metrics.map((metric) => (
           <div class="glass-panel">
             <strong>{metric.value}</strong>
@@ -123,7 +123,7 @@ const orderedCategories = Object.entries(categories).sort(([a], [b]) => {
       </section>
     )}
 
-    <section class="archive-bands reveal-in" aria-label="Wiki sections">
+    <section class="archive-bands reveal-in" aria-label="Wiki sections" data-narrative>
       {trackItems.slice(0, 5).map((item, index) => (
         <a class="archive-band" href={item.href} style={`--card-index: ${index}`}>
           <span class="archive-band__mark" aria-hidden="true"></span>
@@ -134,10 +134,12 @@ const orderedCategories = Object.entries(categories).sort(([a], [b]) => {
       ))}
     </section>
 
-    <IngestionFlow locale={locale} />
+    <div data-narrative>
+      <IngestionFlow locale={locale} />
+    </div>
 
     {visualItems.length > 0 && (
-      <section class="immersive-section">
+      <section class="immersive-section" data-narrative>
         <div class="section-heading reveal-in">
           <p class="eyebrow">{copy.home.visualWorld}</p>
           <h2>{copy.home.visualHeading}</h2>
@@ -146,7 +148,7 @@ const orderedCategories = Object.entries(categories).sort(([a], [b]) => {
       </section>
     )}
 
-    <section class="immersive-section immersive-section--split">
+    <section class="immersive-section immersive-section--split" data-narrative>
       <div class="immersive-knowledge glass-panel reveal-in">
         <p class="eyebrow">{copy.home.knowledgeMap}</p>
         <h2>{copy.home.knowledgeHeading}</h2>

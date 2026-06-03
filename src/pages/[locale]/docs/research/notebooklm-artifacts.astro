@@ -34,25 +34,27 @@ const artifacts = artifactsData.artifacts.map(artifact => ({
 
 <BaseLayout
   title={`NotebookLM Artifacts — ${siteData.brandName}`}
-  description="Browse all 23 NotebookLM-generated artifacts including reports, infographics, decks, audio, video, tables, flashcards, quizzes, and mind maps."
+  description="Browse all 23 NotebookLM companion artifacts including reports, infographics, decks, audio, video, tables, flashcards, quizzes, and mind maps."
   locale={locale}
 >
-  <section class="artifact-page">
-    <div class="artifact-page__header">
+  <section class="artifact-page" data-narrative-page="artifacts">
+    <div class="artifact-page__header" data-narrative>
       <p class="eyebrow">{copy.categories.research || 'Research'}</p>
       <h1>NotebookLM Artifacts</h1>
       <p class="artifact-page__description">
-        Browse all {artifactsData.totalCount} generated artifacts from the Wave 7 NotebookLM processing.
-        Each artifact is a first-class publishable output.
+        Browse all {artifactsData.totalCount} NotebookLM companion artifacts for reader, press, and campaign review.
+        Each artifact is hosted on R2 and organized for direct access.
       </p>
     </div>
 
-    <ArtifactBrowser
-      artifacts={artifacts}
-      locale={locale}
-      showFilters={true}
-      showSearch={true}
-    />
+    <div data-narrative>
+      <ArtifactBrowser
+        artifacts={artifacts}
+        locale={locale}
+        showFilters={true}
+        showSearch={true}
+      />
+    </div>
   </section>
 </BaseLayout>
 

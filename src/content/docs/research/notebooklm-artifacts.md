@@ -1,6 +1,6 @@
 ---
 title: NotebookLM Artifacts
-description: Research hub for NotebookLM-generated reports, decks, audio, infographics,
+description: Research hub for NotebookLM companion reports, decks, audio, infographics,
   tables, and structured study outputs.
 category: general
 tags:
@@ -15,7 +15,7 @@ icon: 🧠
 
 # NotebookLM Artifacts
 
-NotebookLM outputs are treated as first-class publish artifacts in this Wave 8 build.
+NotebookLM artifacts are published here as reader and press-kit companion material. Use this page to explore reports, decks, audio briefings, infographics, tables, flashcards, quizzes, and the mind-map export.
 
 ## Coverage
 
@@ -35,21 +35,21 @@ NotebookLM outputs are treated as first-class publish artifacts in this Wave 8 b
 In the current landscape of speculative fiction, the most profound frontier is no longer the outer reaches of the cosmos, but the inner architecture…
 
 - **Docs page:** [/docs/research/report-blog](/docs/research/report-blog)
-- **Raw artifact path:** `https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-blog.md`
+- **Source artifact:** [report-blog.md](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-blog.md)
 
 ### [Somatic Canticles: Brand Intelligence Report](/docs/research/report-briefing)
 
 **High-Level Brand Overview** *Somatic Canticles* is not merely a publication; it is a "Consciousness Epic"—a revolutionary synthesis of speculative…
 
 - **Docs page:** [/docs/research/report-briefing](/docs/research/report-briefing)
-- **Raw artifact path:** `https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-briefing.md`
+- **Source artifact:** [report-briefing.md](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-briefing.md)
 
 ### [Somatic Canticles Study Guide](/docs/research/report-study-guide)
 
 This study guide provides a comprehensive overview of the **Somatic Canticles** trilogy, a metaphysical literary fiction epic that explores the inter…
 
 - **Docs page:** [/docs/research/report-study-guide](/docs/research/report-study-guide)
-- **Raw artifact path:** `https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-study-guide.md`
+- **Source artifact:** [report-study-guide.md](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-study-guide.md)
 
 ## Infographics
 
@@ -101,19 +101,19 @@ Presentation-ready NotebookLM export in PDF format.
 
 ### Audio Brief — Short
 
-NotebookLM-generated audio briefing for listening review.
+NotebookLM companion audio briefing for listening review.
 
 - **Download:** [audio-brief-short.mp3](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/audio-brief-short.mp3)
 
 ### Audio Debate
 
-NotebookLM-generated audio briefing for listening review.
+NotebookLM companion audio briefing for listening review.
 
 - **Download:** [audio-debate.mp3](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/audio-debate.mp3)
 
 ### Audio Deep Dive — Long
 
-NotebookLM-generated audio briefing for listening review.
+NotebookLM companion audio briefing for listening review.
 
 - **Download:** [audio-deep-dive-long.mp3](https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/audio-deep-dive-long.mp3)
 

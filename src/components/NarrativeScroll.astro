@@ -1,0 +1,123 @@
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function clearNarrativeMotion() {
+    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    (window as any).__somaticNarrativeContext?.revert?.();
+    (window as any).__somaticNarrativeContext = undefined;
+  }
+
+  function initNarrativeMotion() {
+    clearNarrativeMotion();
+
+    if (motionQuery.matches) {
+      document.documentElement.classList.add('motion-reduced', 'is-ready');
+      document.querySelectorAll('[data-narrative], .reveal-in').forEach((node) => {
+        node.classList.add('is-visible');
+      });
+      return;
+    }
+
+    document.documentElement.classList.add('is-ready');
+
+    const ctx = gsap.context(() => {
+      gsap.set('[data-narrative], .portal-prose > *', {
+        opacity: 0,
+        y: 28,
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-narrative]').forEach((node, index) => {
+        gsap.to(node, {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          delay: Math.min(index * 0.035, 0.18),
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 84%',
+            end: 'bottom 18%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('.portal-prose > *').forEach((node) => {
+        gsap.to(node, {
+          opacity: 1,
+          y: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 88%',
+            end: 'bottom 14%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-narrative-pin]').forEach((panel) => {
+        ScrollTrigger.create({
+          trigger: panel,
+          start: 'top 18%',
+          end: 'bottom 40%',
+          pin: panel.querySelector('[data-narrative-pin-target]') || panel,
+          pinSpacing: false,
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-parallax-media]').forEach((media) => {
+        gsap.fromTo(
+          media,
+          { yPercent: -4, scale: 1.03 },
+          {
+            yPercent: 5,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: media,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.8,
+            },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.portal-prose h2, .portal-prose h3').forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          { backgroundPosition: '100% 50%' },
+          {
+            backgroundPosition: '0% 50%',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 82%',
+              end: 'bottom 48%',
+              scrub: true,
+            },
+          },
+        );
+      });
+    });
+
+    (window as any).__somaticNarrativeContext = ctx;
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }
+
+  document.addEventListener('astro:page-load', initNarrativeMotion);
+  document.addEventListener('astro:before-swap', clearNarrativeMotion);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNarrativeMotion, { once: true });
+  } else {
+    initNarrativeMotion();
+  }
+</script>

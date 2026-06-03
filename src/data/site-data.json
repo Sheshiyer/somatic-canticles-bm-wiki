@@ -14,7 +14,7 @@
   "heroImageAlt": "Hero Product",
   "metrics": [
     {
-      "label": "Brandmint outputs",
+      "label": "Reader tracks",
       "value": "7"
     },
     {
@@ -56,14 +56,14 @@
   "featuredDocs": [
     {
       "title": "Product Overview",
-      "description": "Hero product definition, positioning, and messaging stack for the current launch build.",
+      "description": "Hero product definition, positioning, and messaging stack for the public reader press kit.",
       "href": "/docs/product/overview",
       "icon": "",
       "eyebrow": "Product"
     },
     {
       "title": "Visual Guidelines",
-      "description": "Palette, typography, art direction, and brand-system guardrails for the current run.",
+      "description": "Palette, typography, art direction, and brand-system guardrails for the public reader press kit.",
       "href": "/docs/brand/visual-guidelines",
       "icon": "",
       "eyebrow": "Brand System"
@@ -77,7 +77,7 @@
     },
     {
       "title": "NotebookLM Artifacts",
-      "description": "Surfaced reports, infographics, decks, audio, and research tables produced during Wave 7.",
+      "description": "Surfaced reports, infographics, decks, audio, and research tables for reader and press review.",
       "href": "/docs/research/notebooklm-artifacts",
       "icon": "",
       "eyebrow": "Research"
@@ -140,7 +140,7 @@
     },
     {
       "title": "Audio Brief — Short",
-      "description": "NotebookLM-generated audio briefing for listening review.",
+      "description": "NotebookLM companion audio briefing for listening review.",
       "href": "/docs/research/notebooklm-artifacts",
       "downloadHref": "https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/audio-brief-short.mp3",
       "kind": "Audio",
@@ -148,7 +148,7 @@
     }
   ],
   "publishedAtHuman": "June 03, 2026 at 07:06 PM",
-  "runLabel": "Latest Brandmint launch build",
+  "runLabel": "Reader press-kit portal",
   "palette": {
     "primary": {
       "name": "Void Teal",

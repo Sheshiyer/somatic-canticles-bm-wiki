@@ -11,36 +11,36 @@ const { locale = 'en' } = Astro.props;
 const steps = [
   {
     number: '01',
-    title: 'Source Documents',
-    description: 'Brand config, guardrails, and source context',
+    title: 'Reader Corpus',
+    description: 'Book context, press-kit guardrails, and research sources',
     count: '8',
     icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'
   },
   {
     number: '02',
-    title: 'Brandmint Waves',
-    description: 'Multi-wave processing pipeline',
-    count: siteData.metrics?.find(m => m.label === 'Brandmint outputs')?.value || '20',
+    title: 'Portal Tracks',
+    description: 'Product, brand, audience, market, campaign, and research paths',
+    count: siteData.metrics?.find(m => m.label === 'Reader tracks')?.value || '7',
     icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'
   },
   {
     number: '03',
     title: 'NotebookLM Sources',
-    description: 'Structured research inputs',
+    description: 'Structured companion research inputs',
     count: '24',
     icon: 'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'
   },
   {
     number: '04',
-    title: 'Generated Artifacts',
+    title: 'Research Artifacts',
     description: 'Reports, decks, audio, visuals',
     count: artifactsData.totalCount?.toString() || '23',
     icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'
   },
   {
     number: '05',
-    title: 'Published Wiki',
-    description: 'Astro site on Vercel',
+    title: 'Reader Portal',
+    description: 'Published public press-kit site',
     count: 'Live',
     icon: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16a6 6 0 1 1 6-6 6 6 0 0 1-6 6z'
   }
@@ -49,10 +49,10 @@ const steps = [
 
 <section class="ingestion-flow" aria-labelledby="ingestion-heading">
   <div class="ingestion-flow__header">
-    <p class="eyebrow">Pipeline</p>
-    <h2 id="ingestion-heading">From Source to Artifact</h2>
+    <p class="eyebrow">Portal Map</p>
+    <h2 id="ingestion-heading">From Book World to Reader Archive</h2>
     <p class="ingestion-flow__description">
-      See how brand documents become structured intelligence through an automated pipeline.
+      Follow the public path from trilogy context to visual archive, research companions, and campaign-ready material.
     </p>
   </div>
 
