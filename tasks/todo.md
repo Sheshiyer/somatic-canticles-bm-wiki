@@ -9,6 +9,7 @@
 - [x] Wire the new scripts into `verify:all`.
 - [x] Fix responsive portal and artifact-browser issues surfaced by the browser verifier.
 - [x] Commit and push the update to `Sheshiyer/somatic-canticles-bm-wiki`.
+- [x] Fix remaining reader-facing raw Markdown emphasis leaks in artifact cards and browser surfaces.
 
 ## Review
 
@@ -19,3 +20,4 @@
 - Added dedicated public HTML, route inventory, browser diagnostics, and R2 artifact verification scripts.
 - Moved generic Markdown/public-copy bans out of the route smoke test into reusable `verify:html`.
 - Verified the full chain with `bun run verify:all`.
+- Sanitized artifact titles/descriptions at the UI boundary and strengthened `verify:html` to catch single-emphasis Markdown leaks.

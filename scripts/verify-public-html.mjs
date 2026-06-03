@@ -6,6 +6,7 @@ const DIST_DIR = 'dist';
 
 const rawMarkdownMarkers = [
   { label: 'bold emphasis marker', pattern: /\*\*/ },
+  { label: 'single emphasis marker', pattern: /(^|[\s([{"'])\*[^*\s][^*]{1,120}[^*\s]\*(?=$|[\s)\]},.!?:;"'])/ },
   { label: 'markdown link marker', pattern: /\]\(/ },
   { label: 'fenced code marker', pattern: /```/ },
   { label: 'frontmatter delimiter', pattern: /^---\s/m },

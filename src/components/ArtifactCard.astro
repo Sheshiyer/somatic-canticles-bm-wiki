@@ -1,4 +1,6 @@
 ---
+import { plainText } from '../i18n';
+
 interface Props {
   id: string;
   title: string;
@@ -14,6 +16,8 @@ interface Props {
 }
 
 const { id, title, description, type, format, href, thumbnail, duration, size, featured = false, index = 0 } = Astro.props;
+const displayTitle = plainText(title);
+const displayDescription = plainText(description);
 
 // Type-specific icons
 const typeIcons: Record<string, string> = {
@@ -65,7 +69,7 @@ const formatLabel = formatLabels[safeFormat] || safeFormat.toUpperCase();
   <a href={href} class="artifact-card__link" download={format !== 'md' && format !== 'pdf' && format !== 'png' ? undefined : undefined}>
     <div class="artifact-card__preview">
       {thumbnail ? (
-        <img src={thumbnail} alt={title} loading="lazy" class="artifact-card__image" />
+        <img src={thumbnail} alt={displayTitle} loading="lazy" class="artifact-card__image" />
       ) : (
         <div class="artifact-card__icon-wrapper" style={`background: ${colors.bg}`}>
           <svg viewBox="0 0 24 24" fill="none" stroke={colors.text} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="artifact-card__icon">
@@ -79,8 +83,8 @@ const formatLabel = formatLabels[safeFormat] || safeFormat.toUpperCase();
     </div>
     
     <div class="artifact-card__content">
-      <h3 class="artifact-card__title">{title}</h3>
-      <p class="artifact-card__description">{description}</p>
+      <h3 class="artifact-card__title">{displayTitle}</h3>
+      <p class="artifact-card__description">{displayDescription}</p>
       
       <div class="artifact-card__meta">
         <span class="artifact-card__format">{formatLabel}</span>

@@ -1,6 +1,7 @@
 ---
 import ArtifactCard from './ArtifactCard.astro';
 import type { Locale } from '../i18n';
+import { plainText } from '../i18n';
 
 interface Artifact {
   id: string;
@@ -23,9 +24,18 @@ interface Props {
 }
 
 const { artifacts, locale, showFilters = true, showSearch = true } = Astro.props;
+const displayArtifacts = artifacts.map((artifact) => ({
+  ...artifact,
+  title: plainText(artifact.title),
+  description: plainText(artifact.description),
+  type: plainText(artifact.type),
+  format: plainText(artifact.format),
+  duration: plainText(artifact.duration),
+  size: plainText(artifact.size),
+}));
 
 // Group artifacts by type
-const types = [...new Set(artifacts.map(a => a.type))];
+const types = [...new Set(displayArtifacts.map(a => a.type))];
 const typeLabels: Record<string, string> = {
   report: 'Reports',
   infographic: 'Infographics',
@@ -38,8 +48,8 @@ const typeLabels: Record<string, string> = {
   mindMap: 'Mind Maps'
 };
 
-const featuredArtifact = artifacts.find((artifact) => artifact.featured) || artifacts[0];
-const compactArtifacts = artifacts.slice(0, 12);
+const featuredArtifact = displayArtifacts.find((artifact) => artifact.featured) || displayArtifacts[0];
+const compactArtifacts = displayArtifacts.slice(0, 12);
 ---
 
 <div class="artifact-browser" data-locale={locale}>
@@ -49,12 +59,12 @@ const compactArtifacts = artifacts.slice(0, 12);
       <div class="artifact-browser__filters">
         <button class="artifact-browser__filter is-active" data-filter="all">
           <span>All</span>
-          <span class="artifact-browser__count">{artifacts.length}</span>
+          <span class="artifact-browser__count">{displayArtifacts.length}</span>
         </button>
         {types.map(type => (
           <button class="artifact-browser__filter" data-filter={type}>
             <span>{typeLabels[type] || type}</span>
-            <span class="artifact-browser__count">{artifacts.filter(a => a.type === type).length}</span>
+            <span class="artifact-browser__count">{displayArtifacts.filter(a => a.type === type).length}</span>
           </button>
         ))}
       </div>
@@ -64,7 +74,7 @@ const compactArtifacts = artifacts.slice(0, 12);
       <div class="system-triad" aria-hidden="true">
         <span></span><span></span><span></span>
       </div>
-      <p>{artifacts.length} companion artifacts are indexed and ready for reader review.</p>
+      <p>{displayArtifacts.length} companion artifacts are indexed and ready for reader review.</p>
     </div>
   </aside>
 
@@ -105,7 +115,7 @@ const compactArtifacts = artifacts.slice(0, 12);
     )}
 
     <div class="artifact-browser__grid">
-      {artifacts.map((artifact, index) => (
+      {displayArtifacts.map((artifact, index) => (
         <ArtifactCard
           id={artifact.id}
           title={artifact.title}
@@ -152,7 +162,7 @@ const compactArtifacts = artifacts.slice(0, 12);
     )}
   </aside>
 
-  {artifacts.length === 0 && (
+  {displayArtifacts.length === 0 && (
     <div class="artifact-browser__empty">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
