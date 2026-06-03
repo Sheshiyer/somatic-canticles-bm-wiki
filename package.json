@@ -1,0 +1,30 @@
+{
+  "name": "somatic-canticles-bm-wiki",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Reader and press-kit portal for the Somatic Canticles brand world, campaign assets, and NotebookLM research artifacts.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sheshiyer/somatic-canticles-bm-wiki.git"
+  },
+  "homepage": "https://github.com/Sheshiyer/somatic-canticles-bm-wiki",
+  "keywords": [
+    "somatic-canticles",
+    "press-kit",
+    "brand-wiki",
+    "astro",
+    "notebooklm"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "verify:data": "node scripts/verify-site-data.mjs",
+    "verify:routes": "node scripts/smoke-routes.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/mdx": "^4.0.0"
+  }
+}

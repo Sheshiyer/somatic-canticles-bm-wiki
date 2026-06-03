@@ -1,0 +1,205 @@
+{
+  "brandName": "Somatic Canticles",
+  "tagline": "Three books. Thirteen systems. One map of consciousness.",
+  "themeName": "Bioluminescent Architecture",
+  "defaultTheme": "dark",
+  "launchChannel": "kickstarter",
+  "heroTitle": "Three Books. Thirteen Systems. One Map of the Body.",
+  "heroSubtitle": "Tech-Solarpunk-Art-Nouveau-Art-Deco fusion. Living systems rendered in architectural glass and bronze. The visual language of a consciousness epic.",
+  "heroDescription": "Somatic Canticles brings together reader orientation, press-kit assets, visual direction, campaign copy, and R2-backed research artifacts in one public portal.",
+  "heroPrimaryHref": "/docs/product/overview",
+  "heroSecondaryHref": "/docs/research/notebooklm-artifacts",
+  "docsHomeHref": "/docs/index",
+  "heroImage": "/images/3B-hero-product-nanobananapro-v1.png",
+  "heroImageAlt": "Hero Product",
+  "metrics": [
+    {
+      "label": "Brandmint outputs",
+      "value": "7"
+    },
+    {
+      "label": "Visual assets",
+      "value": "89"
+    },
+    {
+      "label": "NotebookLM artifacts",
+      "value": "23"
+    },
+    {
+      "label": "Reports surfaced",
+      "value": "3"
+    }
+  ],
+  "launchFacts": [
+    {
+      "label": "Launch channel",
+      "value": "kickstarter"
+    },
+    {
+      "label": "Quality bar",
+      "value": "premium"
+    },
+    {
+      "label": "Notebook policy",
+      "value": "R2 hosted"
+    },
+    {
+      "label": "Image policy",
+      "value": "reader press kit"
+    }
+  ],
+  "storyPillars": [
+    "Somatic Precision",
+    "Systems Architecture",
+    "Luminous Revelation"
+  ],
+  "featuredDocs": [
+    {
+      "title": "Product Overview",
+      "description": "Hero product definition, positioning, and messaging stack for the current launch build.",
+      "href": "/docs/product/overview",
+      "icon": "",
+      "eyebrow": "Product"
+    },
+    {
+      "title": "Visual Guidelines",
+      "description": "Palette, typography, art direction, and brand-system guardrails for the current run.",
+      "href": "/docs/brand/visual-guidelines",
+      "icon": "",
+      "eyebrow": "Brand System"
+    },
+    {
+      "title": "Campaign Copy",
+      "description": "Campaign narratives, key copy assets, and launch-ready messaging organized for review.",
+      "href": "/docs/marketing/campaign-copy",
+      "icon": "",
+      "eyebrow": "Campaign"
+    },
+    {
+      "title": "NotebookLM Artifacts",
+      "description": "Surfaced reports, infographics, decks, audio, and research tables produced during Wave 7.",
+      "href": "/docs/research/notebooklm-artifacts",
+      "icon": "",
+      "eyebrow": "Research"
+    }
+  ],
+  "visualHighlights": [
+    {
+      "title": "Hero Product",
+      "description": "Primary visual surfaced from product/overview.",
+      "href": "/docs/product/overview",
+      "image": "/images/3B-hero-product-nanobananapro-v1.png",
+      "eyebrow": "Hero Product"
+    },
+    {
+      "title": "Brand Kit Bento Grid",
+      "description": "Primary visual surfaced from brand/visual-guidelines.",
+      "href": "/docs/brand/visual-guidelines",
+      "image": "/images/2A-brand-kit-bento-nanobananapro-v1.png",
+      "eyebrow": "Brand Identity"
+    },
+    {
+      "title": "Catalog Layout",
+      "description": "Primary visual surfaced from product/specifications.",
+      "href": "/docs/product/specifications",
+      "image": "/images/4A-catalog-layout-nanobananapro-v1.png",
+      "eyebrow": "Product Detail"
+    },
+    {
+      "title": "Infographic — Landscape",
+      "description": "NotebookLM infographic surfaced directly into the media library.",
+      "href": "/docs/research/notebooklm-artifacts",
+      "image": "https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/infographic-landscape.png",
+      "eyebrow": "NotebookLM"
+    }
+  ],
+  "notebooklmHighlights": [
+    {
+      "title": "Mapping the Human Soul: The Bioluminescent World of the *Somatic Canticles* Trilogy",
+      "description": "In the current landscape of speculative fiction, the most profound frontier is no longer the outer reaches of the cosmos, but the inner architecture…",
+      "href": "/docs/research/report-blog",
+      "downloadHref": "https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/report-blog.md",
+      "kind": "Report",
+      "image": ""
+    },
+    {
+      "title": "Infographic — Landscape",
+      "description": "NotebookLM visual summary artifact surfaced in the media library.",
+      "href": "/docs/research/notebooklm-artifacts",
+      "downloadHref": "https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/infographic-landscape.png",
+      "kind": "Infographic",
+      "image": "https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/infographic-landscape.png"
+    },
+    {
+      "title": "Detailed Deck — Full",
+      "description": "Presentation-ready NotebookLM export in PDF format.",
+      "href": "/docs/research/notebooklm-artifacts",
+      "downloadHref": "https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/deck-detailed-full.pdf",
+      "kind": "Deck",
+      "image": ""
+    },
+    {
+      "title": "Audio Brief — Short",
+      "description": "NotebookLM-generated audio briefing for listening review.",
+      "href": "/docs/research/notebooklm-artifacts",
+      "downloadHref": "https://pub-7e65dd6f36384956ac26156bd9081cc5.r2.dev/notebooklm/audio-brief-short.mp3",
+      "kind": "Audio",
+      "image": ""
+    }
+  ],
+  "publishedAtHuman": "June 03, 2026 at 07:06 PM",
+  "runLabel": "Latest Brandmint launch build",
+  "palette": {
+    "primary": {
+      "name": "Void Teal",
+      "hex": "#0A1628",
+      "role": "60% backgrounds, anchoring surfaces, deep space of the books"
+    },
+    "secondary": {
+      "name": "Phosphor Cream",
+      "hex": "#F0EDE3",
+      "role": "30% text, light surfaces, page and annotation contrast"
+    },
+    "accent": {
+      "name": "Solar Bronze",
+      "hex": "#C4873B",
+      "role": "10% CTAs, highlights, sigils, chapter markers, limited-edition details"
+    },
+    "support": {
+      "name": "Titanium",
+      "hex": "#8A9BA8",
+      "role": "Borders, metadata, secondary text, technical diagrams"
+    },
+    "signal": {
+      "name": "Chlorophyll",
+      "hex": "#4A7C59",
+      "role": "Growth indicators, alive elements, living-system moments"
+    }
+  },
+  "typography": {
+    "header": {
+      "font": "Exo 2",
+      "weights": [
+        "Light",
+        "Regular",
+        "SemiBold"
+      ],
+      "display_weight": "Light",
+      "emphasis_weight": "SemiBold",
+      "case": "all caps"
+    },
+    "body": {
+      "font": "Space Grotesk",
+      "weights": [
+        "Regular",
+        "Medium"
+      ]
+    },
+    "data": {
+      "font": "Fira Code",
+      "weights": [
+        "Regular"
+      ]
+    }
+  }
+}

@@ -1,0 +1,779 @@
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --pointer-x: 0;
+  --pointer-y: 0;
+}
+
+body.immersive-body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at calc(50% + var(--pointer-x) * 18%) calc(8% + var(--pointer-y) * 8%), color-mix(in srgb, var(--brand-primary) 32%, transparent), transparent 30%),
+    radial-gradient(circle at calc(80% - var(--pointer-x) * 20%) 28%, color-mix(in srgb, var(--brand-accent) 24%, transparent), transparent 26%),
+    linear-gradient(145deg, color-mix(in srgb, var(--surface-bg) 88%, #05030a), #08070f 82%);
+}
+
+.immersive-shell {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1680px);
+  margin: 0 auto;
+  padding: clamp(1rem, 2vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.immersive-topbar {
+  position: sticky;
+  top: 1rem;
+  z-index: 5;
+  grid-column: 1 / -1;
+  padding: 0.9rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.immersive-lockup .brand-lockup__orb {
+  transform: translate3d(calc(var(--pointer-x) * 5px), calc(var(--pointer-y) * 5px), 0);
+}
+
+.immersive-topbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.immersive-topbar__links a {
+  padding: 0.62rem 0.9rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.immersive-topbar__links a:hover {
+  color: var(--text-strong);
+  border-color: var(--surface-border);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.immersive-sidebar {
+  position: sticky;
+  top: 6.5rem;
+  max-height: calc(100vh - 8rem);
+  overflow: auto;
+  padding: 1.1rem;
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--surface-canvas) 80%, transparent);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(24px) saturate(135%);
+}
+
+.immersive-sidebar .brand-summary {
+  display: none;
+}
+
+.immersive-content {
+  min-width: 0;
+}
+
+.pixel-media-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.32;
+}
+
+.pixel-media-layer img,
+.pixel-media-layer span {
+  position: absolute;
+  width: clamp(4.5rem, 9vw, 9rem);
+  aspect-ratio: 1;
+  left: calc(8% + var(--pixel-index) * 12%);
+  top: calc(12% + (var(--pixel-index) % 4) * 19%);
+  border-radius: 22px;
+  object-fit: cover;
+  filter: saturate(110%) blur(0.2px);
+  transform: translate3d(calc(var(--pointer-x) * -18px), calc(var(--pointer-y) * -14px), 0) rotate(calc(var(--pixel-index) * 5deg));
+}
+
+.pixel-media-layer span {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand-primary) 38%, transparent), color-mix(in srgb, var(--brand-accent) 28%, transparent));
+}
+
+.immersive-home,
+.immersive-doc-stage {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.immersive-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(310px, 0.96fr);
+  gap: clamp(1.4rem, 4vw, 4rem);
+  align-items: stretch;
+  min-height: min(760px, calc(100vh - 9rem));
+}
+
+.immersive-hero__copy {
+  align-self: center;
+  padding: clamp(1rem, 4vw, 4rem) 0;
+}
+
+.immersive-hero h1,
+.immersive-doc-hero h1 {
+  font-size: clamp(3.6rem, 8vw, 8.5rem);
+  max-width: 11ch;
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+  margin-bottom: var(--space-4);
+}
+
+.immersive-hero__visual {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  display: grid;
+  align-content: end;
+  isolation: isolate;
+}
+
+.immersive-hero__visual::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brand-primary) 34%, transparent), transparent 65%);
+  transform: translate3d(calc(var(--pointer-x) * 16px), calc(var(--pointer-y) * 16px), 0);
+}
+
+.immersive-hero__image {
+  border-radius: calc(var(--radius-xl) - 10px);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.immersive-hero__image img,
+.immersive-hero__image span {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.immersive-hero__image span {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 4rem);
+  text-align: center;
+}
+
+.immersive-hero__facts,
+.immersive-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.immersive-hero__facts div,
+.immersive-metrics .glass-panel {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--surface-border);
+}
+
+.immersive-hero__facts small,
+.immersive-metrics span {
+  display: block;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.immersive-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.immersive-metrics strong {
+  display: block;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  margin-bottom: 0.35rem;
+}
+
+.immersive-section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.immersive-section--split {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.74fr);
+  align-items: start;
+}
+
+.showcase-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.showcase-grid--docs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.showcase-grid--media,
+.showcase-grid--artifacts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.immersive-doc-card,
+.artifact-card {
+  min-height: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--surface-border);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.immersive-doc-card:hover,
+.artifact-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--brand-accent) 34%, var(--surface-border));
+  box-shadow: var(--shadow-lift);
+}
+
+.immersive-doc-card {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.immersive-doc-card__index {
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.immersive-doc-card__icon {
+  font-size: 1.45rem;
+}
+
+.immersive-doc-card__body small,
+.artifact-card__copy p {
+  display: block;
+  color: var(--brand-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 900;
+  margin: 0 0 0.55rem;
+}
+
+.immersive-doc-card__body strong,
+.artifact-card__copy h3 {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.05;
+  margin-bottom: 0.65rem;
+}
+
+.immersive-doc-card__body em,
+.artifact-card__copy span {
+  display: block;
+  color: var(--text-muted);
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.artifact-card {
+  overflow: hidden;
+  display: grid;
+}
+
+.artifact-card__media {
+  min-height: 180px;
+  background: color-mix(in srgb, var(--brand-primary) 16%, transparent);
+}
+
+.artifact-card__media img,
+.artifact-card__media span {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+}
+
+.artifact-card__media span {
+  display: grid;
+  place-items: center;
+  color: var(--text-strong);
+  font-weight: 900;
+}
+
+.artifact-card__copy {
+  padding: var(--space-4);
+}
+
+.immersive-knowledge,
+.immersive-artifacts,
+.immersive-doc-panel,
+.artifact-detail {
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.immersive-knowledge__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.immersive-knowledge ul {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.immersive-knowledge a:hover {
+  color: var(--text-strong);
+}
+
+.immersive-doc-hero {
+  max-width: 980px;
+}
+
+.immersive-doc-hero h1 {
+  max-width: 12ch;
+}
+
+.immersive-doc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.immersive-doc-panel {
+  border-radius: var(--radius-xl);
+}
+
+.immersive-doc-rail {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.artifact-detail h2 {
+  font-size: 1.45rem;
+  margin-bottom: var(--space-2);
+}
+
+.artifact-detail p {
+  color: var(--text-muted);
+  margin: 0 0 var(--space-4);
+}
+
+.artifact-detail dl {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.artifact-detail div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.artifact-detail dt {
+  color: var(--text-soft);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.artifact-detail dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-weight: 800;
+  text-align: right;
+}
+
+.reveal-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 500ms ease, transform 500ms ease;
+  transition-delay: calc(var(--card-index, 0) * 55ms);
+}
+
+.is-ready .reveal-in.is-visible,
+.is-ready .immersive-hero.reveal-in,
+.is-ready .immersive-doc-hero.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1180px) {
+  .immersive-shell,
+  .immersive-hero,
+  .immersive-section--split,
+  .immersive-doc-grid,
+  .showcase-grid--media,
+  .showcase-grid--artifacts {
+    grid-template-columns: 1fr;
+  }
+
+  .immersive-sidebar,
+  .immersive-doc-rail {
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .immersive-topbar,
+  .showcase-grid--docs,
+  .immersive-metrics,
+  .immersive-hero__facts,
+  .immersive-knowledge__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .immersive-topbar__links {
+    order: 3;
+  }
+
+  .immersive-hero h1,
+  .immersive-doc-hero h1 {
+    font-size: clamp(3rem, 18vw, 5.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-in,
+  .immersive-doc-card,
+  .artifact-card,
+  .pixel-media-layer img,
+  .pixel-media-layer span {
+    transition: none;
+    transform: none;
+  }
+
+  .reveal-in {
+    opacity: 1;
+  }
+}
+
+/* Somatic Canticles archive direction: derived from Wave 8 GPT Image 2 layout pass. */
+[data-template='immersive'] {
+  --surface-bg: color-mix(in srgb, var(--brand-primary) 92%, #02070c);
+  --surface-canvas: color-mix(in srgb, var(--brand-primary) 82%, #02070c);
+  --surface-card: color-mix(in srgb, var(--brand-primary) 78%, #03111a);
+  --surface-card-strong: color-mix(in srgb, var(--brand-primary) 68%, #061826);
+  --surface-border: color-mix(in srgb, var(--brand-accent) 48%, transparent);
+  --text-strong: var(--brand-secondary);
+  --text-body: color-mix(in srgb, var(--brand-secondary) 78%, var(--brand-support));
+  --text-muted: color-mix(in srgb, var(--brand-support) 78%, var(--brand-secondary));
+  --text-soft: color-mix(in srgb, var(--brand-support) 68%, var(--brand-primary));
+  --shadow-soft: 0 0 0 1px color-mix(in srgb, var(--brand-accent) 18%, transparent);
+  --shadow-lift: 0 18px 42px color-mix(in srgb, #000 42%, transparent);
+  --radius-md: 8px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+}
+
+body.immersive-body {
+  background:
+    radial-gradient(circle at 8% 8%, color-mix(in srgb, var(--brand-support) 10%, transparent), transparent 26%),
+    radial-gradient(circle at 84% 16%, color-mix(in srgb, var(--brand-signal) 16%, transparent), transparent 22%),
+    linear-gradient(135deg, color-mix(in srgb, var(--brand-primary) 96%, #02070c), #02070c 86%);
+}
+
+body.immersive-body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand-accent) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand-accent) 20%, transparent) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(circle at 50% 16%, black, transparent 68%);
+}
+
+.glass-panel,
+.glass-card,
+.immersive-sidebar,
+.immersive-doc-card,
+.artifact-card,
+.artifact-detail {
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--surface-card) 90%, transparent);
+  border-color: var(--surface-border);
+  box-shadow: none;
+}
+
+.immersive-shell {
+  width: min(100%, 1720px);
+  grid-template-columns: minmax(240px, 292px) minmax(0, 1fr);
+  gap: 1px;
+}
+
+.immersive-topbar {
+  top: 0;
+  border-radius: 0;
+  border-inline: 0;
+  border-top: 0;
+  background: color-mix(in srgb, var(--surface-bg) 94%, #02070c);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.brand-lockup__orb {
+  display: none;
+}
+
+.brand-lockup__sigil {
+  width: 2.1rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--brand-accent);
+  border-radius: 50%;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.brand-lockup__sigil::before,
+.brand-lockup__sigil::after {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 76%, var(--brand-secondary));
+  transform: rotate(45deg);
+}
+
+.brand-lockup__sigil::after {
+  inset: 42%;
+  border-radius: 50%;
+  transform: none;
+  background: var(--brand-accent);
+}
+
+.immersive-topbar__links a,
+.quicklink,
+.nav-link,
+.archive-band,
+.artifact-browser__filter {
+  border-radius: 0;
+}
+
+.immersive-topbar__links a {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.immersive-sidebar {
+  border-radius: 0;
+  border-color: var(--surface-border);
+}
+
+.immersive-hero {
+  min-height: min(700px, calc(100vh - 8rem));
+  grid-template-columns: minmax(0, 0.84fr) minmax(360px, 1.16fr);
+  border: 1px solid var(--surface-border);
+  gap: 0;
+  background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
+}
+
+.immersive-hero__copy {
+  padding: clamp(2rem, 5vw, 5rem);
+}
+
+.immersive-hero h1,
+.immersive-doc-hero h1 {
+  max-width: 14ch;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+.hero-subtitle,
+.doc-description {
+  max-width: 64ch;
+  color: var(--text-body);
+}
+
+.immersive-hero__visual {
+  border-left: 1px solid var(--surface-border);
+  border-radius: 0;
+  padding: 0;
+}
+
+.immersive-hero__image {
+  height: 100%;
+  border-radius: 0;
+}
+
+.immersive-hero__image img,
+.immersive-hero__image span {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.immersive-hero__facts {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.immersive-hero__facts div,
+.immersive-metrics .glass-panel {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--surface-bg) 78%, transparent);
+  border-color: var(--surface-border);
+}
+
+.archive-bands {
+  display: grid;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-border);
+  gap: 1px;
+}
+
+.archive-band {
+  display: grid;
+  grid-template-columns: 4rem minmax(170px, 0.32fr) minmax(0, 1fr) minmax(120px, 0.22fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(0.9rem, 2vw, 1.3rem) clamp(1rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--surface-bg) 94%, transparent);
+  color: var(--text-body);
+}
+
+.archive-band:hover {
+  background: color-mix(in srgb, var(--brand-accent) 9%, var(--surface-bg));
+}
+
+.archive-band__mark {
+  width: 2.2rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--brand-accent);
+  border-radius: 50%;
+  position: relative;
+}
+
+.archive-band__mark::after {
+  content: '';
+  position: absolute;
+  inset: 34%;
+  border: 1px solid var(--brand-accent);
+  transform: rotate(45deg);
+}
+
+.archive-band__label {
+  color: var(--brand-secondary);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+.archive-band__description {
+  color: var(--text-muted);
+}
+
+.archive-band__meta {
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ingestion-flow {
+  border: 1px solid var(--surface-border);
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.ingestion-flow__header {
+  text-align: left;
+}
+
+.ingestion-flow__steps {
+  gap: 1px;
+  background: var(--surface-border);
+}
+
+.ingestion-flow__card {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--surface-bg) 92%, transparent);
+}
+
+.immersive-doc-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+}
+
+.immersive-doc-panel {
+  border-radius: 0;
+}
+
+.portal-prose {
+  max-width: 76ch;
+}
+
+.portal-prose h2,
+.portal-prose h3 {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.portal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.portal-prose th,
+.portal-prose td {
+  border: 1px solid var(--surface-border);
+  padding: 0.7rem;
+}
+
+@media (max-width: 1180px) {
+  .immersive-hero,
+  .archive-band {
+    grid-template-columns: 1fr;
+  }
+
+  .immersive-hero__visual {
+    border-left: 0;
+    border-top: 1px solid var(--surface-border);
+  }
+}

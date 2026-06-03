@@ -1,0 +1,496 @@
+---
+import ArtifactCard from './ArtifactCard.astro';
+import type { Locale } from '../i18n';
+
+interface Artifact {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  format: string;
+  href: string;
+  thumbnail?: string;
+  duration?: string;
+  size?: string;
+  featured?: boolean;
+}
+
+interface Props {
+  artifacts: Artifact[];
+  locale: Locale;
+  showFilters?: boolean;
+  showSearch?: boolean;
+}
+
+const { artifacts, locale, showFilters = true, showSearch = true } = Astro.props;
+
+// Group artifacts by type
+const types = [...new Set(artifacts.map(a => a.type))];
+const typeLabels: Record<string, string> = {
+  report: 'Reports',
+  infographic: 'Infographics',
+  deck: 'Decks',
+  audio: 'Audio',
+  video: 'Video',
+  table: 'Tables',
+  flashcard: 'Flashcards',
+  quiz: 'Quizzes',
+  mindMap: 'Mind Maps'
+};
+
+const featuredArtifact = artifacts.find((artifact) => artifact.featured) || artifacts[0];
+const compactArtifacts = artifacts.slice(0, 12);
+---
+
+<div class="artifact-browser" data-locale={locale}>
+  <aside class="artifact-browser__taxonomy" aria-label="Artifact taxonomy">
+    <p class="eyebrow">Taxonomy</p>
+    {showFilters && types.length > 1 && (
+      <div class="artifact-browser__filters">
+        <button class="artifact-browser__filter is-active" data-filter="all">
+          <span>All</span>
+          <span class="artifact-browser__count">{artifacts.length}</span>
+        </button>
+        {types.map(type => (
+          <button class="artifact-browser__filter" data-filter={type}>
+            <span>{typeLabels[type] || type}</span>
+            <span class="artifact-browser__count">{artifacts.filter(a => a.type === type).length}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <div class="artifact-browser__system">
+      <p class="eyebrow eyebrow--muted">System Context</p>
+      <div class="system-triad" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p>All systems nominal. {artifacts.length} artifacts synced into the Wave 8 wiki.</p>
+    </div>
+  </aside>
+
+  <section class="artifact-browser__atlas">
+    {showSearch && (
+      <div class="artifact-browser__search">
+        <input
+          type="search"
+          placeholder="Search artifacts..."
+          class="artifact-browser__search-input"
+          id="artifact-search"
+          aria-label="Search artifacts"
+        />
+        <svg class="artifact-browser__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </div>
+    )}
+
+    {featuredArtifact && (
+      <article class="artifact-feature" data-type={featuredArtifact.type}>
+        <div class="artifact-feature__media">
+          {featuredArtifact.thumbnail ? <img src={featuredArtifact.thumbnail} alt={featuredArtifact.title} /> : <span>{featuredArtifact.format || featuredArtifact.type}</span>}
+        </div>
+        <div>
+          <p class="eyebrow">Featured Artifact</p>
+          <h2>{featuredArtifact.title}</h2>
+          <p>{featuredArtifact.description}</p>
+          <dl>
+            <div><dt>Type</dt><dd>{featuredArtifact.type}</dd></div>
+            <div><dt>Format</dt><dd>{featuredArtifact.format}</dd></div>
+            {featuredArtifact.size && <div><dt>Size</dt><dd>{featuredArtifact.size}</dd></div>}
+          </dl>
+          <a class="artifact-feature__action" href={featuredArtifact.href}>Open artifact</a>
+        </div>
+      </article>
+    )}
+
+    <div class="artifact-browser__grid">
+      {artifacts.map((artifact, index) => (
+        <ArtifactCard
+          id={artifact.id}
+          title={artifact.title}
+          description={artifact.description}
+          type={artifact.type}
+          format={artifact.format}
+          href={artifact.href}
+          thumbnail={artifact.thumbnail}
+          duration={artifact.duration}
+          size={artifact.size}
+          featured={artifact.featured}
+          index={index}
+        />
+      ))}
+    </div>
+
+    <table class="artifact-ledger">
+      <thead>
+        <tr><th>Name</th><th>Type</th><th>Format</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {compactArtifacts.map((artifact) => (
+          <tr data-type={artifact.type}>
+            <td><a href={artifact.href}>{artifact.title}</a></td>
+            <td>{artifact.type}</td>
+            <td>{artifact.format}</td>
+            <td><span class="status-dot"></span>Ready</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <aside class="artifact-browser__preview">
+    <p class="eyebrow">Preview</p>
+    {featuredArtifact && (
+      <>
+        <h2>{featuredArtifact.title}</h2>
+        <span class="pill pill--soft">{featuredArtifact.format}</span>
+        <p>{featuredArtifact.description}</p>
+        {featuredArtifact.thumbnail && <img src={featuredArtifact.thumbnail} alt={featuredArtifact.title} />}
+        <a href={featuredArtifact.href}>View source</a>
+      </>
+    )}
+  </aside>
+
+  {artifacts.length === 0 && (
+    <div class="artifact-browser__empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      <p>No artifacts found.</p>
+    </div>
+  )}
+</div>
+
+<script>
+  // Client-side filtering
+  const browser = document.querySelector('.artifact-browser');
+  if (browser) {
+    const searchInput = browser.querySelector('#artifact-search');
+    const filterButtons = browser.querySelectorAll('[data-filter]');
+    const cards = browser.querySelectorAll('.artifact-card');
+
+    function filterArtifacts() {
+      const searchTerm = (searchInput as HTMLInputElement)?.value.toLowerCase() || '';
+      const activeFilter = browser.querySelector('[data-filter].is-active');
+      const typeFilter = activeFilter?.getAttribute('data-filter') || 'all';
+
+      cards.forEach(card => {
+        const title = card.querySelector('.artifact-card__title')?.textContent?.toLowerCase() || '';
+        const description = card.querySelector('.artifact-card__description')?.textContent?.toLowerCase() || '';
+        const type = card.getAttribute('data-type') || '';
+
+        const matchesSearch = !searchTerm || title.includes(searchTerm) || description.includes(searchTerm);
+        const matchesType = typeFilter === 'all' || type === typeFilter;
+
+        (card as HTMLElement).style.display = matchesSearch && matchesType ? '' : 'none';
+      });
+    }
+
+    searchInput?.addEventListener('input', filterArtifacts);
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('is-active'));
+        button.classList.add('is-active');
+        filterArtifacts();
+      });
+    });
+  }
+</script>
+
+<style>
+  .artifact-browser {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(190px, 240px) minmax(0, 1fr) minmax(250px, 330px);
+    gap: 1px;
+    border: 1px solid var(--surface-border);
+    background: var(--surface-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .artifact-browser > * {
+    background: color-mix(in srgb, var(--surface-bg) 88%, var(--brand-primary) 12%);
+    padding: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .artifact-browser__search {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .artifact-browser__search-input {
+    width: 100%;
+    padding: 12px 16px 12px 48px;
+    background: color-mix(in srgb, var(--surface-canvas) 84%, transparent);
+    border: 1px solid var(--surface-border);
+    border-radius: 4px;
+    color: var(--text-strong);
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .artifact-browser__search-input:focus {
+    outline: none;
+    border-color: var(--brand-accent);
+  }
+
+  .artifact-browser__search-input::placeholder {
+    color: var(--text-soft);
+  }
+
+  .artifact-browser__search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--text-soft);
+    pointer-events: none;
+  }
+
+  .artifact-browser__filters {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .artifact-browser__filter {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .artifact-browser__filter:hover {
+    background: color-mix(in srgb, var(--brand-accent) 8%, transparent);
+    border-color: color-mix(in srgb, var(--brand-accent) 44%, var(--surface-border));
+  }
+
+  .artifact-browser__filter.is-active {
+    background: color-mix(in srgb, var(--brand-accent) 14%, transparent);
+    border-color: var(--brand-accent);
+    color: var(--brand-secondary);
+  }
+
+  .artifact-browser__count {
+    padding: 2px 8px;
+    background: color-mix(in srgb, var(--brand-signal) 20%, transparent);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .artifact-browser__filter.is-active .artifact-browser__count {
+    background: var(--brand-accent);
+    color: var(--surface-bg);
+  }
+
+  .artifact-browser__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1px;
+    background: var(--surface-border);
+    border: 1px solid var(--surface-border);
+    margin-bottom: 1rem;
+  }
+
+  .artifact-feature {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.42fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.4rem);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    margin-bottom: 1rem;
+    border: 1px solid color-mix(in srgb, var(--brand-accent) 48%, var(--surface-border));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-primary) 24%, transparent), transparent);
+  }
+
+  .artifact-feature h2,
+  .artifact-browser__preview h2 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+    letter-spacing: 0.02em;
+  }
+
+  .artifact-feature__media {
+    min-height: 220px;
+    border: 1px solid var(--surface-border);
+    background: color-mix(in srgb, var(--brand-primary) 24%, transparent);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .artifact-feature__media img,
+  .artifact-browser__preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .artifact-feature dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: 1rem 0;
+    background: var(--surface-border);
+  }
+
+  .artifact-feature dl div {
+    padding: 0.75rem;
+    background: color-mix(in srgb, var(--surface-bg) 92%, var(--brand-primary) 8%);
+  }
+
+  .artifact-feature dt,
+  .artifact-ledger th {
+    color: var(--text-soft);
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .artifact-feature dd {
+    margin: 0.35rem 0 0;
+    color: var(--text-strong);
+    font-family: var(--font-mono);
+  }
+
+  .artifact-feature__action,
+  .artifact-browser__preview a {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.82rem 1rem;
+    border: 1px solid var(--brand-accent);
+    color: var(--brand-secondary);
+    background: color-mix(in srgb, var(--brand-accent) 72%, var(--brand-primary));
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 800;
+  }
+
+  .artifact-browser__system {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--surface-border);
+  }
+
+  .system-triad {
+    position: relative;
+    width: 8rem;
+    aspect-ratio: 1;
+    margin: 1rem auto;
+  }
+
+  .system-triad::before,
+  .system-triad::after {
+    content: '';
+    position: absolute;
+    inset: 26%;
+    border: 1px solid var(--brand-accent);
+    transform: rotate(45deg);
+  }
+
+  .system-triad span {
+    position: absolute;
+    width: 1.1rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--brand-secondary);
+    background: var(--brand-signal);
+  }
+
+  .system-triad span:nth-child(1) { left: calc(50% - .55rem); top: 0; }
+  .system-triad span:nth-child(2) { left: 0; bottom: .35rem; }
+  .system-triad span:nth-child(3) { right: 0; bottom: .35rem; }
+
+  .artifact-ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+  }
+
+  .artifact-ledger th,
+  .artifact-ledger td {
+    padding: 0.72rem;
+    border-bottom: 1px solid var(--surface-border);
+    text-align: left;
+  }
+
+  .artifact-ledger a {
+    color: var(--brand-secondary);
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 0.55rem;
+    aspect-ratio: 1;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--brand-signal);
+  }
+
+  .artifact-browser__preview {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+  }
+
+  .artifact-browser__preview img {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--surface-border);
+  }
+
+  @media (max-width: 640px) {
+    .artifact-browser {
+      grid-template-columns: 1fr;
+    }
+
+    .artifact-browser__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .artifact-feature {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .artifact-browser__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 24px;
+    color: var(--color-text-tertiary);
+    text-align: center;
+  }
+
+  .artifact-browser__empty svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  .artifact-browser__empty p {
+    font-size: 1rem;
+    margin: 0;
+  }
+</style>
